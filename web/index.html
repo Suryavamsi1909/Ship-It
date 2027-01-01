@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ship-It — build workspace</title>
+  <meta name="description" content="Enter a software requirement, watch Ship-It plan, code, test, and debug, then download the result.">
+  <link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="/">Ship-It</a>
+    <p class="provider" id="provider">Loading provider…</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Describe the software. Watch the build.</h1>
+      <p>Ship-It records planning, coding, testing, debugging, and review from the actual run. This machine has no model key, so the provider is deterministic and can complete the TaskFlow example.</p>
+    </section>
+
+    <section class="workspace">
+      <aside>
+        <h2>New build</h2>
+        <form id="build-form">
+          <label for="requirement">Software requirement</label>
+          <textarea id="requirement" name="requirement" rows="7" required minlength="8" placeholder="Build TaskFlow, a task list where I can add a task and mark it done."></textarea>
+          <div class="actions">
+            <button type="button" id="example">Use TaskFlow example</button>
+            <button type="submit" id="start">Start build</button>
+          </div>
+        </form>
+        <h2>Builds</h2>
+        <div id="builds" class="build-list"></div>
+      </aside>
+
+      <section class="stage" aria-live="polite">
+        <div class="stage-head">
+          <div>
+            <h2 id="build-title">No build selected</h2>
+            <p id="build-status" class="quiet">Start a build to see planning, files, tests, and the download.</p>
+          </div>
+          <a class="download" id="download" hidden href="#">Download ZIP</a>
+        </div>
+
+        <ol class="timeline" id="timeline"></ol>
+
+        <div class="tabs" role="tablist" aria-label="Build artifacts">
+          <button type="button" role="tab" data-tab="files" aria-selected="true">Files</button>
+          <button type="button" role="tab" data-tab="diff" aria-selected="false">Diff</button>
+          <button type="button" role="tab" data-tab="tests" aria-selected="false">Tests</button>
+        </div>
+
+        <div id="panel-files" class="panel">
+          <div class="files">
+            <div id="file-list" class="file-list"></div>
+            <pre id="file-view">Select a file to read it.</pre>
+          </div>
+        </div>
+        <div id="panel-diff" class="panel" hidden>
+          <pre id="diff-view">The debug diff appears after a fix.</pre>
+        </div>
+        <div id="panel-tests" class="panel" hidden>
+          <pre id="test-view">Test output appears after pytest runs.</pre>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root, html[data-theme="dark"] {
+  --bg: #0b0d12;
+  --panel: #141821;
+  --line: #2a3140;
+  --text: #eef2f7;
+  --muted: #9aa6b8;
+  --accent: #7c8cff;
+  --accent-ink: #0b0d12;
+}
+html[data-theme="light"] {
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --line: #d5dbe6;
+  --text: #172033;
+  --muted: #526074;
+  --accent: #3d4fd6;
+  --accent-ink: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-geist-sans), sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+.shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+aside { border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 16px; background: var(--panel); }
+.brand { font-weight: 700; letter-spacing: 0.08em; }
+nav { display: grid; gap: 6px; }
+nav a, aside button, .btn { border: 1px solid var(--line); background: transparent; color: var(--text); padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+nav a.active, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.content { padding: 28px; }
+.hero { min-height: 100vh; display: grid; align-content: center; gap: 16px; padding: 48px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 0.95; max-width: 12ch; margin: 0; }
+.muted { color: var(--muted); }
+.grid { display: grid; gap: 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+textarea, input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.workspace { display: grid; grid-template-columns: 220px 1fr 240px; grid-template-rows: 1fr 220px; gap: 12px; min-height: calc(100vh - 56px); }
+.workspace .bottom { grid-column: 1 / -1; }
+.file, .event { font-family: var(--font-geist-mono), monospace; font-size: 12px; }
+pre { white-space: pre-wrap; font-family: var(--font-geist-mono), monospace; font-size: 12px; }
+@media (max-width: 900px) {
+  .shell, .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-rows: auto; }
+}
