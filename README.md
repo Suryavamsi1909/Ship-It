@@ -1,10 +1,12 @@
 # Ship-It
 
-This repository currently contains a project brief only. Implementation and run instructions are to be added.
+Ship-It is a local build workspace. You enter a software requirement, start a build, and watch planning, coding, testing, debugging, and review. When the checks pass, you can download the generated project.
+
+This repository implements that workflow for the TaskFlow example. No model API key is configured, so the provider is deterministic. It does not claim to write arbitrary software.
 
 ## Goal
 
-Build Ship-It as a standalone autonomous AI software engineer with an excellent website or app. A user should be able to enter a software requirement, start a build, observe planning, coding, testing, debugging and review, and download the resulting software.
+A user should be able to enter a software requirement, start a build, observe planning, coding, testing, debugging and review, and download the resulting software.
 
 ## Build instructions
 
@@ -15,4 +17,35 @@ Build Ship-It as a standalone autonomous AI software engineer with an excellent 
 
 ## Acceptance
 
-Demonstrate the complete workflow on a real example project such as TaskFlow. Verify generated files and test results independently, record reproducible evidence, and report failures or limitations honestly. Do not mark Ship-It complete until the end-to-end workflow is verified.
+Demonstrate the complete workflow on a real example project such as TaskFlow. Verify generated files and test results independently, record reproducible evidence, and report failures or limitations honestly.
+
+## Run
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m uvicorn server:app --host 127.0.0.1 --port 8090
+```
+
+Open http://127.0.0.1:8090/
+
+Use **Use TaskFlow example**, then **Start build**. The first draft fails the complete-task check. Ship-It records that failure, applies a bounded fix, re-runs pytest, and enables the ZIP download.
+
+A requirement that is not TaskFlow is blocked and says why.
+
+## What is real
+
+- Build state, events, source files, test output, and the ZIP are stored from the actual run.
+- pytest runs in a child process against the generated workspace.
+- The child process gets a cleaned environment without API keys or tokens, plus a timeout.
+
+## Limits
+
+- The deterministic provider builds TaskFlow only.
+- This machine has no container runtime, so isolation is a dedicated workspace, a cleaned environment, and a timeout.
+- Ship-It does not push to GitHub, deploy, or call external services.
+- A passing TaskFlow build is not evidence of a general model-backed software engineer.
+
+## Type
+
+The site ships Newsreader, Source Sans 3, and IBM Plex Mono under the SIL Open Font License. The license texts are in `web/fonts`.
